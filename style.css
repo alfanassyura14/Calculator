@@ -1,0 +1,228 @@
+:root {
+  --bg-deep: #070b17;
+  --bg-mid: #0d1730;
+  --panel: rgba(15, 26, 51, 0.78);
+  --panel-border: rgba(138, 195, 255, 0.28);
+  --text-main: #e7f2ff;
+  --text-muted: #86a2c3;
+  --accent-cyan: #52f2ff;
+  --accent-lime: #87ff8f;
+  --accent-orange: #ffb85c;
+  --danger: #ff6e7f;
+  --shadow: 0 20px 50px rgba(2, 9, 27, 0.58);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 18% 20%, #16315f 0%, transparent 28%),
+    radial-gradient(circle at 82% 12%, #1a2a53 0%, transparent 24%),
+    radial-gradient(circle at 72% 78%, #0e3e48 0%, transparent 30%),
+    linear-gradient(135deg, var(--bg-deep), var(--bg-mid));
+  overflow: hidden;
+}
+
+.background-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(122, 177, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(122, 177, 255, 0.08) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(circle at center, black 45%, transparent 100%);
+}
+
+.glow {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(48px);
+  opacity: 0.5;
+  pointer-events: none;
+  animation: drift 11s ease-in-out infinite;
+}
+
+.glow-1 {
+  width: 320px;
+  height: 320px;
+  left: -80px;
+  top: 12%;
+  background: #1ec8ff;
+}
+
+.glow-2 {
+  width: 280px;
+  height: 280px;
+  right: -90px;
+  bottom: 14%;
+  background: #4dff93;
+  animation-delay: -4s;
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.calculator {
+  width: min(430px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  animation: rise-in 640ms ease-out both;
+}
+
+.calc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.brand {
+  margin: 0;
+  font-family: "Orbitron", sans-serif;
+  letter-spacing: 0.12em;
+  color: var(--accent-cyan);
+  font-size: 0.9rem;
+}
+
+.status {
+  margin: 0;
+  font-family: "Orbitron", sans-serif;
+  color: var(--accent-lime);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 14px rgba(135, 255, 143, 0.6);
+}
+
+.display {
+  background: rgba(4, 12, 29, 0.82);
+  border: 1px solid rgba(141, 218, 255, 0.18);
+  border-radius: 18px;
+  padding: 16px;
+  min-height: 106px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.expression,
+.result {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.expression {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+}
+
+.result {
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  letter-spacing: 0.04em;
+}
+
+.keys {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.key {
+  border: 1px solid rgba(132, 177, 255, 0.2);
+  background: linear-gradient(180deg, rgba(34, 58, 102, 0.65), rgba(14, 30, 62, 0.86));
+  color: var(--text-main);
+  border-radius: 14px;
+  min-height: 62px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  font-family: "Space Grotesk", sans-serif;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.key:hover {
+  transform: translateY(-2px);
+  border-color: rgba(148, 209, 255, 0.55);
+  box-shadow: 0 8px 18px rgba(11, 25, 56, 0.44);
+}
+
+.key:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.key-fn {
+  color: #b7dbff;
+}
+
+.key-op {
+  color: var(--accent-orange);
+}
+
+.key-equals {
+  background: linear-gradient(160deg, #19b8f9, #3cff95);
+  color: #062227;
+  border: none;
+  font-weight: 700;
+}
+
+.key-equals:hover {
+  box-shadow: 0 10px 24px rgba(46, 224, 179, 0.4);
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(18px, -14px);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .calculator {
+    border-radius: 20px;
+    padding: 14px;
+  }
+
+  .key {
+    min-height: 56px;
+    border-radius: 12px;
+  }
+
+  .display {
+    min-height: 98px;
+    padding: 14px;
+  }
+}
